@@ -91,6 +91,9 @@
                 <a href="#DefaultTest">Default Test</a>
             </li>
             <li>
+                <a href="#DependentTest">Dependent Test</a>
+            </li>
+            <li>
                 <a href="#DuplicateAssert">Duplicate Assert</a>
             </li>
             <li>
@@ -134,6 +137,9 @@
             </li>
             <li>
                 <a href="#UnknownTest">Unknown Test</a>
+            </li>
+            <li>
+                <a href="#VerboseTest">Verbose Test</a>
             </li>
         </ul>
         <div class="w3-container" id="AssertionRoulette">
@@ -194,6 +200,18 @@
             </p>
             <p>
                 Detection: A test class is named either `ExampleUnitTest' or `ExampleInstrumentedTest'.
+            </p>
+            <p class="w3-large w3-right-align">
+                <a href="#pageBody"><i class="fa fa-arrow-circle-up"></i></a>
+            </p>
+        </div>
+        <div class="w3-container" id="DependentTest">
+            <h5>Dependent Test</h5>
+            <p>
+                Occurs when one test method invokes another test method, coupling the tests and making them harder to run and diagnose independently. Because JUnit does not guarantee the order in which separate test methods execute, tests that rely on shared mutable state may also pass or fail depending on execution order.
+            </p>
+            <p>
+                Detection: A test method that invokes another test method declared within the same test class.
             </p>
             <p class="w3-large w3-right-align">
                 <a href="#pageBody"><i class="fa fa-arrow-circle-up"></i></a>
@@ -417,6 +435,22 @@
             <p>
                 Detection: A test method that does not contain a single assertion statement and @Test(expected)
                 annotation parameter.
+            </p>
+            <p class="w3-large w3-right-align">
+                <a href="#pageBody"><i class="fa fa-arrow-circle-up"></i></a>
+            </p>
+        </div>
+        <div class="w3-container" id="VerboseTest">
+            <h5>Verbose Test</h5>
+            <p>
+                Occurs when a test method is excessively long. A lengthy test method is difficult to read and maintain,
+                and when it fails the reported failure gives little indication of which part of the method is
+                responsible. Verbose tests often indicate that several distinct behaviors are being exercised within a
+                single method, which would be better separated into individual test methods, each named for the
+                behavior it verifies.
+            </p>
+            <p>
+                Detection: A test method whose body contains a number of statements exceeding a defined threshold.
             </p>
             <p class="w3-large w3-right-align">
                 <a href="#pageBody"><i class="fa fa-arrow-circle-up"></i></a>

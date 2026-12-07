@@ -208,11 +208,7 @@
         <div class="w3-container" id="DependentTest">
             <h5>Dependent Test</h5>
             <p>
-                Occurs when a test method depends on another test method having executed first, typically because one
-                test method invokes another. JUnit does not guarantee the order in which test methods are executed, so
-                a dependent test may pass when the suite is run in full and fail when the method is run in isolation or
-                when the execution order changes. The coupling also makes failures harder to diagnose, as the cause may
-                lie in the method that was invoked rather than in the one reported as failing.
+                Occurs when one test method invokes another test method, coupling the tests and making them harder to run and diagnose independently. Because JUnit does not guarantee the order in which separate test methods execute, tests that rely on shared mutable state may also pass or fail depending on execution order.
             </p>
             <p>
                 Detection: A test method that invokes another test method declared within the same test class.
